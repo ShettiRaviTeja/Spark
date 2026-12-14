@@ -116,3 +116,110 @@
  ### SparkContext
  - SparkContext is the entry point to Apache Spark's core functionality.
  - In simple words, SparkContext acts as a connection between your application and the Spark cluster.
+
+### What is RDD?
+- RDD stands for Resilient Distributed Dataset.
+- It is one of the fundamental data abstractions in Apache Spark.
+- An RDD is:
+  - Distributed.
+  - Immutable.
+  - Partitioned.
+  - Fault-tolerant.
+  - Processed in parallel.
+1. Resilient
+  - Resilient means capable of recovering from failures.
+  - If a partition is lost, Spark can recompute it using its lineage information, provided the          required source data and dependencies are available.
+2. Distributed
+  - Data is distributed across multiple partitions, which can be processed across multiple              executors.
+3. Dataset
+  - It represents a collection of records.
+
+#### RDD Operations
+- RDD operations are divided into two categories:
+  1. Transformations
+  - Transformations create a new RDD from an existing RDD.
+  - Examples:
+    - map()
+    - filter()
+    - flatMap()
+    - distinct()
+    - union()
+    - reduceByKey()
+  2. Actions
+  - Actions trigger execution and return results or write output.
+  - Examples:
+    - collect()
+    - count()
+    - first()
+    - take()
+    - reduce()
+    - saveAsTextFile()
+   
+### What is a Partition in Spark?
+- It is a logical division of a dataset.
+- Spark divides large datasets into smaller partitions so they can be processed in parallel.
+- Why are partitions important?
+  1. They enable parallel processing.
+  2. They help distribute workload.
+  3. They influence the number of tasks.
+  4. They affect performance.
+  5. They influence shuffle operations.
+#### How to increase or decrease the partitions?
+- repartition(): We can use this to decrease or increase the partitions and generally involves a shuffle. Can redistribute the data across partitions. More expensive.
+- coalesce(): Normally decrease the partitions. Usually avoids a full shuffle. Usually combines existing partitions. Generally less expensive.
+
+## Jobs, Stages and Tasks
+- Whenever you execute an action, Spark may create a job.
+- A job is divided into stages, and stages are divided into tasks.
+### Job
+- A job is a unit of execution triggered by an action.
+- Examples:
+  - df.show()
+  - df.count()
+  - df.collect()
+  - df.write.parquet("/output/sales")
+- Each action can trigger a spark job.
+### Stage
+- A Stage is a group of tasks that can execute without requiring an intermediate shuffle boundary between them.
+- Spark divides jobs into stages based mainly on shuffle dependencies.
+- There are two commonly discussed types:
+  1. ShuffleMapStage
+    - This stage performs processing and produces intermediate shuffle data for downstream stages.
+  2. ResultStage
+    - This is generally the final stage that computes the result requested by an action.
+ 
+#### What is a Shuffle?
+- A shuffle is the process of redistributing data across partitions, often across executors, based on a requirement such as grouping or joining.
+
+### Task
+- A Task is the smallest unit of execution scheduled by Spark.
+- A task generally processes one partition of data for a particular stage.
+
+## Lazy Evaluation
+- It means Spark does not immediately execute transformations when you define them.
+- Instead, Spark records the transformations and waits until an action is called.
+- Spark generally builds a logical execution plan.
+- Spark can optimize the query to read only the required columns and filter the data efficiently, depending on the source and execution plan.
+
+
+## What are Transformations and Actions
+- Spark operations are broadly classified into two categories.
+#### Transformations
+- Transformations create a new DataFrame or RDD based on an existing one.
+- They are generally lazily evaluated.
+- Examples: filter(), select(), withColumn(), drop(), groupBy(), join(), distinct(), orderBy().
+#### Actions
+- Actions trigger execution and produce results or write data.
+- Examples: show(), collect(), count(), first(), take(), write(), foreach()
+
+### Narrow Transformations
+- A narrow transformation is one in which each output partition depends on a limited number of input partitions, typically one.
+- Examples: filter(), select(), map(), flatMap()
+- No shuffle is normally required.
+### Wide Transformations
+- A wide transformation is one where an output partition depends on data from multiple input partitions.
+- Examples: groupBy(), distinct(), repartition(), orderBy(), reduceByKey()
+- This generally requires a shuffle.
+
+### Why is a wide transformation expensive?
+- Because Spark needs to redistribute data across partitions. This can involve network transfer, disk I/O, serialization, and sorting.
