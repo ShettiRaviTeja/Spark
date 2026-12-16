@@ -103,7 +103,7 @@
 ### How to configure the deployment mode
 ```
 spark-submit \
-  --master yarn \
-  --deploy-mode client \
+  --master spark://master-host:7077 \
+  --deploy-mode cluster \
   employee_processing.py
 ```
