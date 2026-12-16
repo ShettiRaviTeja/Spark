@@ -101,3 +101,33 @@
 - Kubernetes is a container orchestration platform that can manage Spark applications running inside containers.
 - Unlike Standalone and YARN, Kubernetes is designed to orchestrate containerized applications across a cluster.
 - Spark can run its driver and executors inside Kubernetes Pods.
+
+1. Kubernetes API Server
+- Acts as the entry point for Kubernetes operations.
+- Receives requests to create and manage resources.
+- Communicates with other Kubernetes components.
+
+2. Scheduler
+- Decides which worker node should run a Pod.
+- Considers available CPU and memory.
+- Schedules Pods onto suitable nodes.
+
+3. Worker Nodes
+- Worker nodes provide the infrastructure to run containers.
+- They contain components such as:
+  - Kubelet
+  - Container runtime
+  - Network components
+
+4. Pods
+- A Pod is the smallest deployable unit in Kubernetes.
+- Spark executors run inside Pods.
+- Depending on the deployment mode, the Spark driver also runs inside a Pod.
+
+- How does Spark work with Kubernetes?
+  1. You submit a Spark application to Kubernetes.
+  2. Kubernetes creates a Pod for the Spark driver.
+  3. The driver requests executor Pods.
+  4. Kubernetes Scheduler assigns those Pods to suitable worker nodes.
+  5. Executors start inside the Pods.
+  6. Executors process Spark tasks.
