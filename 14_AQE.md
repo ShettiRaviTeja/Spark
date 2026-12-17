@@ -71,6 +71,13 @@ spark.conf.set(
 - AQE has a feature called Skew Join Optimization.
 - It identifies unusually large shuffle partitions and can split them into smaller partitions for parallel processing.
 - Important: AQE's built-in skew optimization primarily applies to sort-merge joins and certain shuffled hash joins. It does not automatically solve every skew problem, such as all skewed aggregations.
+### Configuration
+```
+spark.conf.set(
+    "spark.sql.adaptive.skewJoin.enabled",
+    "true"
+)
+```
 
 ## How to enable AQE
 - The main configuration is:
